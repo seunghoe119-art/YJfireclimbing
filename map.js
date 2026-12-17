@@ -192,7 +192,7 @@
       const link=document.createElement('a');link.textContent='Google 지도에서 보기 ↗';link.href=`https://www.google.com/maps?q=${point.latitude},${point.longitude}`;link.target='_blank';link.rel='noopener noreferrer';content.append(link);
       if(point.photo){const url=new URL(String(point.photo),window.location.href);if(url.origin===window.location.origin){const img=document.createElement('img');img.src=url.href;img.alt=heading.textContent+' 설치 사진';img.loading='lazy';content.append(document.createElement('br'),img);}}
       if(window.YJManagement) window.YJManagement.decorate(content,point);
-      const marker=L.circleMarker(location,{radius:8,color:'#fff',weight:2,fillColor:'#d92536',fillOpacity:1}).addTo(map).bindPopup(content);trackIssueMarker(point.id,marker);comparison(point,marker,location,content);
+      const marker=L.circleMarker(location,{radius:8,color:'#fff',weight:2,fillColor:point.coordinateSource==='sign-transcription'&&Number(point.comparisonDistanceM)>20?'#f28c18':'#d92536',fillOpacity:1}).addTo(map).bindPopup(content);trackIssueMarker(point.id,marker);comparison(point,marker,location,content);
       const button=document.createElement('button');button.className='point-item';button.type='button';button.textContent=window.YJManagement.locationName(point);
       const small=document.createElement('small');small.textContent='설치 의용소방대: '+(point.volunteer_team||'미등록');button.append(small);
       button.onclick=()=>{map.setView(location,17);marker.openPopup();document.getElementById('installationMap').scrollIntoView({behavior:'smooth',block:'center'});};document.getElementById('pointList').append(button);
