@@ -232,5 +232,37 @@
     "signLongitude": 126.32517,
     "comparisonDistanceM": 5,
     "sourcePhoto": "KakaoTalk_20261217_110445632_20.jpg"
+  },
+  {
+    "id": "jangbong-extinguisher-03",
+    "name": "소화기 · 장봉리 109",
+    "latitude": 37.5334292,
+    "longitude": 126.3723418,
+    "type": "담당자 확정 · 산림지킴이",
+    "installedAt": "",
+    "address": "장봉리 109",
+    "note": "2026-12-17 사용자 기준으로 좌표 확정: 표지판·촬영 GPS 차이 31m (100m 이내). 촬영 GPS 좌표 사용. 원본: KakaoTalk_20261217_110445632_03.jpg",
+    "confirmationStatus": "confirmed",
+    "coordinateSource": "photo-exif",
+    "signLatitude": 37.53344,
+    "signLongitude": 126.37199,
+    "comparisonDistanceM": 31,
+    "sourcePhoto": "KakaoTalk_20261217_110445632_03.jpg"
+  },
+  {
+    "id": "jangbong-extinguisher-18",
+    "name": "소화기 · 장봉로 701번길 284",
+    "latitude": 37.5484805,
+    "longitude": 126.3214847,
+    "type": "담당자 확정 · 산림지킴이",
+    "installedAt": "",
+    "address": "장봉로 701번길 284",
+    "note": "2026-12-17 사용자 기준으로 좌표 확정: 표지판·촬영 GPS 차이 70m (100m 이내). 촬영 GPS 좌표 사용. 원본: KakaoTalk_20261217_110445632_18.jpg · 다음 사진과 같은 주소가 적혀 있으나, 좌표가 달라 별도 행으로 유지했습니다.",
+    "confirmationStatus": "confirmed",
+    "coordinateSource": "photo-exif",
+    "signLatitude": 37.54793,
+    "signLongitude": 126.32186,
+    "comparisonDistanceM": 70,
+    "sourcePhoto": "KakaoTalk_20261217_110445632_18.jpg"
   }
 ]
