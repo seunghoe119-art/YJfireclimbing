@@ -365,5 +365,17 @@
     "note": "",
     "signLatitude": 37.54562,
     "signLongitude": 126.32517
+  },
+  {
+    "id": "jangbong-extinguisher-plus-8q98g9mcc3",
+    "name": "소화기 · 장봉도 추가 지점",
+    "latitude": 37.5335625,
+    "longitude": 126.3701875,
+    "type": "담당자 등록 · 플러스코드 지정 위치",
+    "address": "장봉도 · 8Q98G9MC+C3",
+    "coordinateSource": "plus-code",
+    "plusCode": "8Q98G9MC+C3",
+    "confirmationStatus": "user-selected",
+    "note": "사용자가 제공한 지도 이미지의 Google 플러스코드 8Q98G9MC+C3 영역 중심 좌표로 등록한 지점입니다."
   }
 ]
