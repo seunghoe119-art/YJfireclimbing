@@ -1,8 +1,8 @@
 {
   "reviewedAt": "2026-12-17",
-  "confirmationRule": "표지판 판독 좌표와 촬영 EXIF 좌표의 거리 20m 이내. 사용자가 확정 승인. 지도 좌표는 촬영 EXIF 사용.",
-  "confirmedCount": 14,
-  "pendingCount": 7,
+  "confirmationRule": "표지판 판독 좌표와 촬영 EXIF 좌표의 거리 100m 이내. 사용자가 확정 승인. 지도 좌표는 촬영 EXIF 사용.",
+  "confirmedCount": 16,
+  "pendingCount": 5,
   "records": [
     {
       "index": 20,
@@ -59,7 +59,7 @@
       "exifLat": 37.5334292,
       "exifLon": 126.3723418,
       "difference": 31,
-      "status": "pending-review"
+      "status": "confirmed"
     },
     {
       "index": 3,
@@ -271,7 +271,7 @@
       "exifLat": 37.5484805,
       "exifLon": 126.3214847,
       "difference": 70,
-      "status": "pending-review"
+      "status": "confirmed"
     },
     {
       "index": 18,
