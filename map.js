@@ -66,6 +66,31 @@
 ];
   const station = [offices[0].latitude,offices[0].longitude];
   const map = L.map('installationMap').setView(station,13);
+
+  let popupAnchorFrame=0,selectedPopup=null,popupAnchorTimer=0;
+  window.addEventListener('scroll',()=>{clearTimeout(popupAnchorTimer);popupAnchorTimer=setTimeout(()=>{if(selectedPopup?.isOpen())positionSelectedPopup(selectedPopup);},120);},{passive:true});
+  window.addEventListener('resize',()=>{if(selectedPopup?.isOpen())positionSelectedPopup(selectedPopup);});
+  function positionSelectedPopup(popup){
+    if(!popup.isOpen())return;
+    const rect=map.getContainer().getBoundingClientRect();
+    const visibleTop=Math.max(0,-rect.top);
+    const visibleBottom=Math.min(rect.height,window.innerHeight-rect.top);
+    if(visibleBottom<=visibleTop)return;
+    const targetY=visibleTop+(visibleBottom-visibleTop)*0.6;
+    popup.options.autoPan=false;
+    popup.options.maxHeight=Math.max(80,Math.floor(targetY-visibleTop-55));
+    popup.update();
+    const point=map.latLngToContainerPoint(popup.getLatLng());
+    map.panBy([point.x-map.getSize().x/2,point.y-targetY],{animate:false});
+    const content=popup.getElement()?.querySelector('.leaflet-popup-content');
+    if(content)content.scrollTop=0;
+  }
+  map.on('popupopen',event=>{
+    selectedPopup=event.popup;
+    cancelAnimationFrame(popupAnchorFrame);
+    popupAnchorFrame=requestAnimationFrame(()=>positionSelectedPopup(event.popup));
+  });
+
   map.attributionControl.setPrefix('Leaflet');
   const tile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   tile.on('tileerror',()=>{status.textContent='지도 배경을 불러오지 못했습니다. 연결 상태를 확인해 주세요. 설치 목록은 아래에서 볼 수 있습니다.';});
@@ -163,7 +188,7 @@
     let data=await response.json();if(!Array.isArray(data))throw new Error('format');
     if(window.YJManagement?.local){try{const cached=await window.YJManagement.local.all('points');data=data.map(x=>{const merged={...x,...(cached.find(y=>y.id===x.id&&y._dirty)||{})};return x.coordinateSource==='photo-exif'?{...merged,latitude:x.latitude,longitude:x.longitude,coordinateSource:x.coordinateSource,photoLatitude:x.photoLatitude,photoLongitude:x.photoLongitude,signLatitude:x.signLatitude,signLongitude:x.signLongitude,comparisonDistanceM:x.comparisonDistanceM}:merged;});await window.YJManagement.local.merge('points',data.map(x=>({...x,_static:true,approved_at:x.approved_at||'2000-01-01T00:00:00Z',expires_at:'infinity'})));}catch{}}
 
-    const sitePopupOptions=()=>({maxWidth:Math.min(290,window.innerWidth-64),maxHeight:Math.max(120,Math.min(Math.floor(window.innerHeight*.45),map.getSize().y-100)),autoPan:true,autoPanPaddingTopLeft:[12,20],autoPanPaddingBottomRight:[12,20]});
+    const sitePopupOptions=()=>({maxWidth:Math.min(290,window.innerWidth-64),maxHeight:Math.max(120,Math.min(Math.floor(window.innerHeight*.45),map.getSize().y-100)),autoPan:false,autoPanPaddingTopLeft:[12,20],autoPanPaddingBottomRight:[12,20]});
     const alternativeLayer=L.layerGroup().addTo(map);
     function comparison(point,marker,location,content){
       if(point.coordinateSource!=='photo-exif')return;
