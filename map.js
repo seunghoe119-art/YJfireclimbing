@@ -161,22 +161,22 @@
   try {
     const response=await fetch('locations.json',{cache:'no-cache'});if(!response.ok)throw new Error('load');
     let data=await response.json();if(!Array.isArray(data))throw new Error('format');
-    if(window.YJManagement?.local){try{const cached=await window.YJManagement.local.all('points');data=data.map(x=>{const merged={...x,...(cached.find(y=>y.id===x.id&&y._dirty)||{})};return x.coordinateSource==='sign-transcription'?{...merged,latitude:x.latitude,longitude:x.longitude,coordinateSource:x.coordinateSource,photoLatitude:x.photoLatitude,photoLongitude:x.photoLongitude,comparisonDistanceM:x.comparisonDistanceM}:merged;});await window.YJManagement.local.merge('points',data.map(x=>({...x,_static:true,approved_at:x.approved_at||'2000-01-01T00:00:00Z',expires_at:'infinity'})));}catch{}}
+    if(window.YJManagement?.local){try{const cached=await window.YJManagement.local.all('points');data=data.map(x=>{const merged={...x,...(cached.find(y=>y.id===x.id&&y._dirty)||{})};return x.coordinateSource==='photo-exif'?{...merged,latitude:x.latitude,longitude:x.longitude,coordinateSource:x.coordinateSource,photoLatitude:x.photoLatitude,photoLongitude:x.photoLongitude,signLatitude:x.signLatitude,signLongitude:x.signLongitude,comparisonDistanceM:x.comparisonDistanceM}:merged;});await window.YJManagement.local.merge('points',data.map(x=>({...x,_static:true,approved_at:x.approved_at||'2000-01-01T00:00:00Z',expires_at:'infinity'})));}catch{}}
 
     const alternativeLayer=L.layerGroup().addTo(map);
     function comparison(point,marker,location,content){
-      if(point.coordinateSource!=='sign-transcription')return;
-      const alternative=[point.photoLatitude,point.photoLongitude],gap=Number(point.comparisonDistanceM);
-      const info=document.createElement('p');info.textContent='표지판 기록 위치 · 촬영 GPS와 약 '+gap+'m 차이';content.append(info);
+      if(point.coordinateSource!=='photo-exif')return;
+      const alternative=[point.signLatitude,point.signLongitude],gap=Number(point.comparisonDistanceM);
+      const info=document.createElement('p');info.textContent='촬영 GPS 기본 위치 · 표지판과 약 '+gap+'m 차이';content.append(info);
       if(gap<=20||!alternative.every(Number.isFinite)){marker.on('popupopen',()=>alternativeLayer.clearLayers());return;}
-      const warning=document.createElement('p');warning.textContent='좌표 차이가 커서 실제 위치가 다를 수 있습니다. 이곳에 소화기가 없으면 파란색 촬영 GPS 위치도 확인해 주세요.';warning.style.cssText='padding:8px;background:#fff3df;color:#87420d;border-radius:6px;font-weight:bold';content.prepend(warning);
-      const go=document.createElement('button');go.type='button';go.textContent='파란색 촬영 GPS 위치로 이동';content.append(go);
-      const altContent=document.createElement('div'),title=document.createElement('strong');title.textContent='대체 확인 위치 · '+point.name;altContent.append(title);
-      const desc=document.createElement('p');desc.textContent='촬영 GPS 위치 · 표지판과 약 '+gap+'m 차이. 실제 설치 위치는 확인이 필요합니다.';altContent.append(desc);
-      const link=document.createElement('a');link.textContent='촬영 GPS 위치를 Google 지도에서 보기 ↗';link.href='https://www.google.com/maps?q='+alternative.join(',');link.target='_blank';link.rel='noopener noreferrer';altContent.append(link);
-      const back=document.createElement('button');back.type='button';back.textContent='표지판 위치로 돌아가기';altContent.append(document.createElement('br'),back);
+      const warning=document.createElement('p');warning.textContent='좌표 차이가 커서 실제 위치가 다를 수 있습니다. 이곳에 소화기가 없으면 주황색 표지판 기록 위치도 확인해 주세요.';warning.style.cssText='padding:8px;background:#fff3df;color:#87420d;border-radius:6px;font-weight:bold';content.prepend(warning);
+      const go=document.createElement('button');go.type='button';go.textContent='주황색 표지판 위치로 이동';content.append(go);
+      const altContent=document.createElement('div'),title=document.createElement('strong');title.textContent='표지판 기록 대체 위치 · '+point.name;altContent.append(title);
+      const desc=document.createElement('p');desc.textContent='표지판 기록 위치 · 촬영 GPS와 약 '+gap+'m 차이. 실제 설치 위치는 확인이 필요합니다.';altContent.append(desc);
+      const link=document.createElement('a');link.textContent='표지판 위치를 Google 지도에서 보기 ↗';link.href='https://www.google.com/maps?q='+alternative.join(',');link.target='_blank';link.rel='noopener noreferrer';altContent.append(link);
+      const back=document.createElement('button');back.type='button';back.textContent='촬영 GPS 기본 위치로 돌아가기';altContent.append(document.createElement('br'),back);
       let altMarker;
-      const show=()=>{alternativeLayer.clearLayers();altMarker=L.circleMarker(alternative,{radius:10,color:'#fff',weight:3,fillColor:'#1976d2',fillOpacity:1}).addTo(alternativeLayer).bindPopup(altContent);L.polyline([location,alternative],{color:'#1976d2',weight:2,dashArray:'6 7'}).addTo(alternativeLayer);map.fitBounds([location,alternative],{padding:[45,45],maxZoom:17});};
+      const show=()=>{alternativeLayer.clearLayers();altMarker=L.circleMarker(alternative,{radius:10,color:'#fff',weight:3,fillColor:'#f28c18',fillOpacity:1}).addTo(alternativeLayer).bindPopup(altContent);L.polyline([location,alternative],{color:'#f28c18',weight:2,dashArray:'6 7'}).addTo(alternativeLayer);map.fitBounds([location,alternative],{padding:[45,45],maxZoom:17});};
       marker.on('popupopen',show);
       go.onclick=()=>{if(!altMarker)show();map.setView(alternative,18);altMarker.openPopup();};
       back.onclick=()=>{map.setView(location,18);marker.openPopup();};
@@ -192,7 +192,7 @@
       const link=document.createElement('a');link.textContent='Google 지도에서 보기 ↗';link.href=`https://www.google.com/maps?q=${point.latitude},${point.longitude}`;link.target='_blank';link.rel='noopener noreferrer';content.append(link);
       if(point.photo){const url=new URL(String(point.photo),window.location.href);if(url.origin===window.location.origin){const img=document.createElement('img');img.src=url.href;img.alt=heading.textContent+' 설치 사진';img.loading='lazy';content.append(document.createElement('br'),img);}}
       if(window.YJManagement) window.YJManagement.decorate(content,point);
-      const marker=L.circleMarker(location,{radius:8,color:'#fff',weight:2,fillColor:point.coordinateSource==='sign-transcription'&&Number(point.comparisonDistanceM)>20?'#f28c18':'#d92536',fillOpacity:1}).addTo(map).bindPopup(content);trackIssueMarker(point.id,marker);comparison(point,marker,location,content);
+      const marker=L.circleMarker(location,{radius:8,color:'#fff',weight:2,fillColor:point.coordinateSource==='photo-exif'?'#1976d2':'#d92536',fillOpacity:1}).addTo(map).bindPopup(content);trackIssueMarker(point.id,marker);comparison(point,marker,location,content);
       const button=document.createElement('button');button.className='point-item';button.type='button';button.textContent=window.YJManagement.locationName(point);
       const small=document.createElement('small');small.textContent='설치 의용소방대: '+(point.volunteer_team||'미등록');button.append(small);
       button.onclick=()=>{map.setView(location,17);marker.openPopup();document.getElementById('installationMap').scrollIntoView({behavior:'smooth',block:'center'});};document.getElementById('pointList').append(button);
