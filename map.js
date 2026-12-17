@@ -169,7 +169,7 @@
       const alternative=[point.photoLatitude,point.photoLongitude],gap=Number(point.comparisonDistanceM);
       const info=document.createElement('p');info.textContent='표지판 기록 위치 · 촬영 GPS와 약 '+gap+'m 차이';content.append(info);
       if(gap<=20||!alternative.every(Number.isFinite)){marker.on('popupopen',()=>alternativeLayer.clearLayers());return;}
-      const warning=document.createElement('p');warning.textContent='좌표 차이가 커서 실제 위치가 다를 수 있습니다. 이곳에 소화기가 없으면 파란색 촬영 GPS 위치도 확인해 주세요.';warning.style.cssText='padding:8px;background:#fff3df;color:#87420d;border-radius:6px;font-weight:bold';content.append(warning);
+      const warning=document.createElement('p');warning.textContent='좌표 차이가 커서 실제 위치가 다를 수 있습니다. 이곳에 소화기가 없으면 파란색 촬영 GPS 위치도 확인해 주세요.';warning.style.cssText='padding:8px;background:#fff3df;color:#87420d;border-radius:6px;font-weight:bold';content.prepend(warning);
       const go=document.createElement('button');go.type='button';go.textContent='파란색 촬영 GPS 위치로 이동';content.append(go);
       const altContent=document.createElement('div'),title=document.createElement('strong');title.textContent='대체 확인 위치 · '+point.name;altContent.append(title);
       const desc=document.createElement('p');desc.textContent='촬영 GPS 위치 · 표지판과 약 '+gap+'m 차이. 실제 설치 위치는 확인이 필요합니다.';altContent.append(desc);
