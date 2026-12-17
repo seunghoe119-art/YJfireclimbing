@@ -1,8 +1,8 @@
 {
   "reviewedAt": "2026-12-17",
-  "confirmationRule": "표지판 판독 좌표와 촬영 EXIF 좌표의 거리 100m 이내. 사용자가 확정 승인. 지도 좌표는 촬영 EXIF 사용.",
-  "confirmedCount": 16,
-  "pendingCount": 5,
+  "confirmationRule": "21곳 모두 표지판 기록 좌표를 기본 위치로 사용. 촬영 EXIF를 대체 위치로 보존. 차이 20m 초과 지점은 선택 시 안내와 대체 위치 표시.",
+  "confirmedCount": 21,
+  "pendingCount": 0,
   "records": [
     {
       "index": 20,
@@ -16,7 +16,7 @@
       "exifLat": 37.5331853,
       "exifLon": 126.3663086,
       "difference": 3,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 0,
@@ -31,7 +31,7 @@
       "exifLat": 37.5318451,
       "exifLon": 126.3677763,
       "difference": 134,
-      "status": "pending-review"
+      "status": "sign-location-selected"
     },
     {
       "index": 1,
@@ -45,7 +45,7 @@
       "exifLat": 37.5336164,
       "exifLon": 126.3832587,
       "difference": 4,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 2,
@@ -59,7 +59,7 @@
       "exifLat": 37.5334292,
       "exifLon": 126.3723418,
       "difference": 31,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 3,
@@ -73,7 +73,7 @@
       "exifLat": 37.5317377,
       "exifLon": 126.3537988,
       "difference": 409,
-      "status": "pending-review"
+      "status": "sign-location-selected"
     },
     {
       "index": 4,
@@ -87,7 +87,7 @@
       "exifLat": 37.5326741,
       "exifLon": 126.3614435,
       "difference": 7,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 5,
@@ -101,7 +101,7 @@
       "exifLat": 37.5321523,
       "exifLon": 126.3610159,
       "difference": 6,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 6,
@@ -115,7 +115,7 @@
       "exifLat": 37.5318231,
       "exifLon": 126.3606258,
       "difference": 829,
-      "status": "pending-review"
+      "status": "sign-location-selected"
     },
     {
       "index": 7,
@@ -129,7 +129,7 @@
       "exifLat": 37.5317215,
       "exifLon": 126.3594983,
       "difference": 0,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 8,
@@ -143,7 +143,7 @@
       "exifLat": 37.5307856,
       "exifLon": 126.3540868,
       "difference": 1,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 9,
@@ -157,7 +157,7 @@
       "exifLat": 37.532164,
       "exifLon": 126.3546004,
       "difference": 3,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 10,
@@ -172,7 +172,7 @@
       "exifLat": 37.5326201,
       "exifLon": 126.3532163,
       "difference": 5,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 11,
@@ -186,7 +186,7 @@
       "exifLat": 37.5474455,
       "exifLon": 126.334322,
       "difference": 7,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 12,
@@ -200,7 +200,7 @@
       "exifLat": 37.5466522,
       "exifLon": 126.3356999,
       "difference": 9,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 13,
@@ -214,7 +214,7 @@
       "exifLat": 37.5430443,
       "exifLon": 126.3282502,
       "difference": 15,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 14,
@@ -228,7 +228,7 @@
       "exifLat": 37.5427715,
       "exifLon": 126.3286451,
       "difference": 121,
-      "status": "pending-review"
+      "status": "sign-location-selected"
     },
     {
       "index": 15,
@@ -242,7 +242,7 @@
       "exifLat": 37.533498,
       "exifLon": 126.3305549,
       "difference": 13,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 16,
@@ -257,7 +257,7 @@
       "exifLat": 37.5333452,
       "exifLon": 126.3306575,
       "difference": 748,
-      "status": "pending-review"
+      "status": "sign-location-selected"
     },
     {
       "index": 17,
@@ -271,7 +271,7 @@
       "exifLat": 37.5484805,
       "exifLon": 126.3214847,
       "difference": 70,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 18,
@@ -285,7 +285,7 @@
       "exifLat": 37.5480535,
       "exifLon": 126.3205299,
       "difference": 15,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     },
     {
       "index": 19,
@@ -299,7 +299,7 @@
       "exifLat": 37.5456644,
       "exifLon": 126.325176,
       "difference": 5,
-      "status": "confirmed"
+      "status": "sign-location-selected"
     }
   ]
 }
